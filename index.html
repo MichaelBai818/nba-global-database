@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NBA Global Player Database</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero hero-global">
+        <div class="hero-copy">
+          <div class="league-mark">
+            <img src="https://cdn.nba.com/logos/leagues/logo-nba.svg" alt="NBA logo" />
+            <div>
+              <p class="eyebrow">NBA Global Database</p>
+              <span>2026-27 Roster Snapshot</span>
+            </div>
+          </div>
+
+          <h1>Basketball lives everywhere.</h1>
+          <p class="hero-text">
+            從美國校園、歐洲職業隊、非洲與亞洲新星，到 NBA 30 隊現役名單。這是一個面向全球球迷的球員資料中心。
+          </p>
+
+          <div class="market-chips" aria-label="Global regions">
+            <span>North America</span>
+            <span>Europe</span>
+            <span>Asia</span>
+            <span>Africa</span>
+            <span>Oceania</span>
+            <span>Latin America</span>
+          </div>
+        </div>
+
+        <div class="hero-scoreboard" aria-label="資料快照">
+          <div class="scoreboard-title">
+            <span>LIVE SNAPSHOT</span>
+            <p>Global player index</p>
+          </div>
+          <div>
+            <span>30</span>
+            <p>Teams</p>
+          </div>
+          <div>
+            <span>544</span>
+            <p>Players</p>
+          </div>
+          <div>
+            <span>395</span>
+            <p>Salaries</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="global-strip" aria-label="Global scope">
+        <div>
+          <span>Data Scope</span>
+          <strong>Roster · Salary · Pre-NBA Path</strong>
+        </div>
+        <div>
+          <span>Audience</span>
+          <strong>For fans worldwide</strong>
+        </div>
+        <div>
+          <span>Language Direction</span>
+          <strong>Traditional Chinese first, global-ready</strong>
+        </div>
+      </section>
+
+      <section class="topbar" aria-label="球隊瀏覽控制">
+        <div>
+          <p class="section-label">Team Browser</p>
+          <h2>30 支球隊最新名單</h2>
+        </div>
+        <div class="search-wrap">
+          <input id="teamSearch" type="search" placeholder="搜尋球隊、城市、球員、分組" autocomplete="off" />
+        </div>
+      </section>
+
+      <section class="filters" aria-label="篩選">
+        <button class="filter is-active" data-filter="all" type="button">全部</button>
+        <button class="filter" data-filter="Eastern" type="button">東區</button>
+        <button class="filter" data-filter="Western" type="button">西區</button>
+        <button class="filter" data-filter="Atlantic" type="button">Atlantic</button>
+        <button class="filter" data-filter="Central" type="button">Central</button>
+        <button class="filter" data-filter="Southeast" type="button">Southeast</button>
+        <button class="filter" data-filter="Northwest" type="button">Northwest</button>
+        <button class="filter" data-filter="Pacific" type="button">Pacific</button>
+        <button class="filter" data-filter="Southwest" type="button">Southwest</button>
+      </section>
+
+      <section class="stats" aria-label="摘要">
+        <div>
+          <span id="visibleCount">30</span>
+          <p>目前顯示</p>
+        </div>
+        <div>
+          <span>6</span>
+          <p>分組</p>
+        </div>
+        <div>
+          <span>2</span>
+          <p>聯盟區域</p>
+        </div>
+      </section>
+
+      <p class="snapshot-note">
+        目前使用 ESPN team roster 頁面的 2026-27 休賽季快照；正式開季名單尚未鎖定，交易、訓練營與雙向合約仍可能變動。點擊球員可開啟完整球員頁。
+      </p>
+
+      <section class="layout">
+        <div id="teamGrid" class="team-grid" aria-live="polite"></div>
+
+        <aside class="team-panel" aria-label="球隊與球員細節">
+          <div class="panel-logo-wrap">
+            <img id="panelLogo" alt="" />
+          </div>
+          <p id="panelConference" class="panel-kicker">Western · Pacific</p>
+          <h2 id="panelName">Los Angeles Lakers</h2>
+          <dl>
+            <div>
+              <dt>城市</dt>
+              <dd id="panelCity">Los Angeles</dd>
+            </div>
+            <div>
+              <dt>分組</dt>
+              <dd id="panelDivision">Pacific</dd>
+            </div>
+            <div>
+              <dt>資料狀態</dt>
+              <dd id="panelStatus">ESPN current roster snapshot</dd>
+            </div>
+          </dl>
+          <div class="next-data">
+            <div class="panel-section-head">
+              <p>球員名單</p>
+              <span id="playerCount">0</span>
+            </div>
+            <div id="playerList" class="player-list"></div>
+            <div id="playerDetail" class="player-detail"></div>
+          </div>
+        </aside>
+      </section>
+    </main>
+    <script src="./data.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
